@@ -38,12 +38,14 @@
     {
       "label": "System Update",
       "icon": "🔄",
-      "command": ["sudo", "pacman", "-Syu", "&&", "yay", "-Syu"]
+      "command": ["sudo", "pacman", "-Syu", "&&", "yay", "-Syu"],
+      "requires_password": true
     },
     {
       "label": "Pacman Update",
       "icon": "📦",
-      "command": ["sudo", "pacman", "-Syu"]
+      "command": ["sudo", "pacman", "-Syu"],
+      "requires_password": true
     },
     {
       "label": "AUR Update",
@@ -69,7 +71,8 @@
         "sudo",
         "journalctl",
         "--vacuum-time=7d"
-      ]
+      ],
+      "requires_password": true
     },
     {
       "label": "Check System Logs",
@@ -79,9 +82,15 @@
     {
       "label": "Disk Optimization",
       "icon": "💽",
-      "command": ["sudo", "fstrim", "-av", "&&", "sudo", "sync"]
+      "command": ["sudo", "fstrim", "-av", "&&", "sudo", "sync"],
+      "requires_password": true
     },
     { "label": "System Info", "icon": "ℹ️", "command": ["neofetch"] },
-    { "label": "Reboot System", "icon": "🔄", "command": ["sudo", "reboot"] }
+    {
+      "label": "Reboot System",
+      "icon": "🔄",
+      "command": ["sudo", "reboot"],
+      "requires_password": true
+    }
   ]
 }
